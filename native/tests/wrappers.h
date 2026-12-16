@@ -13,10 +13,6 @@
 #define will_return_uint_count(function, value, count) will_return_count(function, value, count)
 #endif
 
-#ifndef EXPECT_ALWAYS
-#define EXPECT_ALWAYS -1
-#endif
-
 #define ARRAY_SIZE(array) (sizeof(array) / sizeof(array[0]))
 
 #define UINT64 uint64_t
