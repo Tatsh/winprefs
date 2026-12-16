@@ -435,7 +435,7 @@ static const wchar_t *possible_short_paths[] = {
 static void test_main_format_arg_full_reg_path(void **state) {
     will_return_uint_always(__wrap_RegOpenKeyEx, 9999999);
 
-    expect_uint_value_count(__wrap_export_single_value, format, OUTPUT_FORMAT_REG, SIZE_MAX);
+    expect_uint_value_count(__wrap_export_single_value, format, OUTPUT_FORMAT_REG, EXPECT_ALWAYS);
     will_return_uint_count(__wrap_export_single_value, true, 3);
     will_return_uint_count(__wrap_export_single_value, false, 3);
 
