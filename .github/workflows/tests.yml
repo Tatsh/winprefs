@@ -76,7 +76,6 @@ jobs:
           pacboy: >-
             cmake:p
             cmocka:p
-            graphviz:p
             lcov:p
             ninja:p
             toolchain:p
