@@ -71,12 +71,12 @@ jobs:
       - uses: msys2/setup-msys2@44f5200f40cc9c28b5d3fdc83540783f92d61f5e
         with:
           install: >-
+            lcov
             make
           msystem: MINGW64
           pacboy: >-
             cmake:p
             cmocka:p
-            lcov:p
             ninja:p
             toolchain:p
           update: true
