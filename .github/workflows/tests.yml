@@ -111,12 +111,13 @@ jobs:
           ctest --test-dir "$WORKSPACE/build/native/tests"
           --verbose -C "$BUILD_TYPE"
         shell: msys2 {0}
-      - env:
-          WORKSPACE: ${{ steps.fixed_workspace.outputs.out }}
-        name: Generate coverage information
+      - name: Generate coverage information
         run: |
-          lcov --capture --directory build --output-file coverage.lcov
-          sed -i "s|SF:${WORKSPACE}/|SF:|g" coverage.lcov
+          lcov --capture --directory build --substitute 's#D:/#/d/#g' \
+            --output-file coverage.lcov
+          sed -i "s|SF:$(pwd)/|SF:|g" coverage.lcov
+          echo "SF records: $(grep -c '^SF:' coverage.lcov)"
+          grep '^SF:' coverage.lcov | head -5
         shell: msys2 {0}
       - if: matrix.build-type == 'Debug'
         name: Coveralls
