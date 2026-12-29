@@ -2,6 +2,7 @@ apos
 asan
 autoinstall
 behavior
+brda
 bsky
 buildsystems
 cdecl
@@ -37,14 +38,17 @@ endforeach
 endfunction
 esac
 esbenp
+excl
 fileflags
 fileflagsmask
 fileos
 filesubtype
 fileversion
+fnda
 foxundermoon
 fsanitize
 gcov
+gcov's
 geninfo
 ggdb
 gmock
