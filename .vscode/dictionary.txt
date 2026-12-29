@@ -45,6 +45,7 @@ fileversion
 foxundermoon
 fsanitize
 gcov
+geninfo
 ggdb
 gmock
 graphviz
