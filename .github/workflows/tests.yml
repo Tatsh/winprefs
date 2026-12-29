@@ -111,10 +111,12 @@ jobs:
           ctest --test-dir "$WORKSPACE/build/native/tests"
           --verbose -C "$BUILD_TYPE"
         shell: msys2 {0}
-      - name: Generate coverage information
-        run: >-
-          lcov --capture --directory build
-          --output-file coverage.lcov
+      - env:
+          WORKSPACE: ${{ steps.fixed_workspace.outputs.out }}
+        name: Generate coverage information
+        run: |
+          lcov --capture --directory build --output-file coverage.lcov
+          sed -i "s|SF:${WORKSPACE}/|SF:|g" coverage.lcov
         shell: msys2 {0}
       - if: matrix.build-type == 'Debug'
         name: Coveralls
