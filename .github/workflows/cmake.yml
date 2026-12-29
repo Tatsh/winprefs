@@ -239,8 +239,8 @@ jobs:
         build-type: [Debug, Release]
         sys:
           - cpack_system: win64
-            env: x86_64
-            name: mingw64
+            env: clang-x86_64
+            name: clang64
             release: false
             runner: windows-latest
           - cpack_system: win64
